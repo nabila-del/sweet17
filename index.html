@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HBD Champ!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Montserrat:wght@700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            background: #e0f2fe;
+        }
+        .font-heading {
+            font-family: 'Montserrat', sans-serif;
+        }
+        .font-aesthetic {
+            font-family: 'Dancing Script', cursive;
+        }
+        .slide {
+            display: none;
+            height: 100vh;
+            width: 100vw;
+            transition: all 0.5s ease-in-out;
+            position: relative;
+            z-index: 10;
+        }
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.8s forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            z-index: 100;
+            animation: fall 3.5s ease-out forwards;
+        }
+
+        @keyframes fall {
+            0% { 
+                transform: translateY(-10vh) translateX(0) rotate(0deg); 
+                opacity: 1;
+            }
+            100% { 
+                transform: translateY(110vh) translateX(var(--drift)) rotate(var(--rotation)); 
+                opacity: 0; 
+            }
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(15px);
+            border-radius: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .btn-celebrate {
+            background: linear-gradient(to right, #38bdf8, #f9a8d4);
+            color: white;
+            font-weight: 800;
+            padding: 1rem 2.5rem;
+            border-radius: 1.25rem;
+            box-shadow: 0 10px 20px rgba(56, 189, 248, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-celebrate:hover {
+            opacity: 0.9;
+            transform: scale(1.03);
+        }
+
+        .btn-next {
+            background: #0ea5e9; 
+            color: white;
+            padding: 12px 35px;
+            border-radius: 16px;
+            margin-top: 20px;
+            cursor: pointer;
+            border: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+
+        .photo-row {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+            width: 100%;
+            padding: 1rem;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .photo-row::-webkit-scrollbar {
+            display: none;
+        }
+
+        .photo-card {
+            flex: 0 0 auto;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .photo-card:hover {
+            transform: scale(1.05) rotate(0deg) !important;
+            z-index: 50;
+        }
+
+        .music-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+        .music-playing {
+            animation: rotate 3s linear infinite;
+        }
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Musik Latar Belakang -->
+    <audio id="bgMusic" loop>
+        <source src="apip.mp4" type="audio/mpeg">
+    </audio>
+
+    <!-- Tombol Kontrol Musik -->
+    <div id="musicToggle" class="music-control" onclick="toggleMusic()">
+        <span id="musicIcon">🔇</span>
+    </div>
+
+    <!-- SLIDE 1: Kartu Ucapan -->
+    <div id="slide1" class="slide active p-6 text-center">
+        <div class="glass p-8 md:p-12 max-w-xl w-full">
+            <div class="flex flex-col items-center mb-6">
+                <span class="text-sky-500 font-bold tracking-[0.3em] text-[10px] uppercase mb-1">Exclusive for you</span>
+                <h1 class="text-3xl md:text-5xl font-heading text-sky-800 mb-1">HAPPY BIRTHDAY</h1>
+                <h2 class="text-xl font-aesthetic text-sky-500">To the Ultimate Legend</h2>
+            </div>
+            <div class="text-slate-600 space-y-4 leading-relaxed font-medium text-xs md:text-sm italic px-4">
+                <p>
+                    "happyy sweett 17 sayangg 🤍 happyy 17thh birthdayy, semogaa di umurr kamuu yangg baruu inii kamuu makin kuatt, makin dewasaa, dann makin ngerti arahh hidupp kamuu, akuu tauu hidupp ga selaluu mudaa tapii kamuu lebiih kuatt darii yang kamuu kiraa"
+                </p>
+                <p>
+                    "you mean soo muchh to me moree thann wordss can ever explainn, semogaa semuaa doaa baikk kamuu dikabulinn, langkahh kamuu dimudahinn, dan kamuu selaluu dikelilingii hal hal yangg bikinn kamuu bahagiyaa, i hopee thiss neww chapterr bringss youu moree happinesss andd peacee"
+                </p>
+                <p>
+                    "jangann lupaa jagaa dirii kamuu baik baik yaa dann istirahatt kalo capee, akuu akann tetap adaa di sini buat kamuu, i’ll alwayyss be heree forr youu, oncee againn happyy 17thh birthdayy sayangg 🤍💗"
+                </p>
+            </div>
+            <button class="btn-next" onclick="startApp()">Level Up! 🎮</button>
+        </div>
+    </div>
+
+    <!-- SLIDE 2: Tantangan Cepat -->
+    <div id="slide2" class="slide p-6 text-center">
+        <div class="glass p-8 max-w-lg w-full">
+            <h2 class="text-xl font-heading text-sky-700 mb-3 uppercase">Quick Challenge ⚡</h2>
+            <p class="text-sm text-slate-600 mb-5">Who is the most legendary person today?</p>
+            <div class="grid grid-cols-1 gap-3 w-full">
+                <button class="bg-white p-3 rounded-xl border-2 border-sky-100 hover:border-sky-400 transition-all font-bold text-sky-800 text-sm" onclick="wrongAnswer(this)">🏎️ Race Car Driver</button>
+                <button class="bg-white p-3 rounded-xl border-2 border-sky-100 hover:border-sky-400 transition-all font-bold text-sky-800 text-sm" onclick="correctAnswer()">🎂 DEFINITELY YOU!</button>
+                <button class="bg-white p-3 rounded-xl border-2 border-sky-100 hover:border-sky-400 transition-all font-bold text-sky-800 text-sm" onclick="wrongAnswer(this)">🚀 Space Astronaut</button>
+            </div>
+            <div id="feedback" class="h-4 mt-3 text-xs font-bold"></div>
+        </div>
+    </div>
+
+    <!-- SLIDE 3: Galeri Foto -->
+    <div id="slide3" class="slide p-4 text-center">
+        <h2 class="text-2xl font-heading text-sky-700 mb-6 uppercase tracking-widest">The Highlights 📸</h2>
+        <div class="photo-row">
+            <div class="photo-card glass p-2 rotate-[-3deg] shadow-lg">
+                <img src="foto.jpeg" class="rounded-xl w-36 h-48 md:w-52 md:h-64 object-cover shadow-inner" alt="The Icon">
+                <p class="mt-2 font-aesthetic text-lg text-sky-700">The Icon</p>
+            </div>
+            <div class="photo-card glass p-2 rotate-[2deg] shadow-lg">
+                <img src="HAHA.jpeg" class="rounded-xl w-36 h-48 md:w-52 md:h-64 object-cover shadow-inner" alt="Leveling Up">
+                <p class="mt-2 font-aesthetic text-lg text-sky-700">Leveling Up</p>
+            </div>
+            <div class="photo-card glass p-2 rotate-[-2deg] shadow-lg">
+                <img src="QQ.jpeg" class="rounded-xl w-36 h-48 md:w-52 md:h-64 object-cover shadow-inner" alt="Golden Spirit">
+                <p class="mt-2 font-aesthetic text-lg text-sky-700">Golden Spirit</p>
+            </div>
+        </div>
+        <button class="btn-next mt-8" onclick="nextSlide(4)">Next! 🎁</button>
+    </div>
+
+    <!-- SLIDE 4: Penutup -->
+    <div id="slide4" class="slide p-6 text-center">
+        <div class="glass p-8 max-w-sm flex flex-col items-center">
+            <div class="text-4xl mb-4">💫</div>
+            <h1 class="text-xl font-bold text-sky-800 mb-2">Keep Shining</h1>
+            <p class="text-slate-500 mb-8 leading-relaxed text-xs">The world is a much brighter place because you're in it.</p>
+            <div class="flex flex-col gap-2 w-full items-center">
+                <button onclick="celebrateFull()" class="btn-celebrate w-full py-3 text-sm">
+                    CELEBRATE! 🎉
+                </button>
+                <button onclick="resetGame()" class="text-sky-400 text-[9px] uppercase tracking-widest hover:text-sky-600 mt-2 font-bold bg-transparent border-none cursor-pointer">
+                    Restart Experience
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const bgMusic = document.getElementById('bgMusic');
+        const musicIcon = document.getElementById('musicIcon');
+        const musicToggle = document.getElementById('musicToggle');
+        const confettiColors = ['#38bdf8', '#f9a8d4', '#ffffff', '#bae6fd', '#fbcfe8'];
+        const emojisList = ['💙', '💎', '✨', '🌟', '👑', '🎉', '🎂', '🍭'];
+
+        // Mulai aplikasi tanpa efek suara sorakan
+        function startApp() {
+            bgMusic.play().catch(e => console.log("Music needs user interaction"));
+            musicIcon.innerText = "🎵";
+            musicToggle.classList.add('music-playing');
+            nextSlide(2);
+        }
+
+        function toggleMusic() {
+            if (bgMusic.paused) {
+                bgMusic.play();
+                musicIcon.innerText = "🎵";
+                musicToggle.classList.add('music-playing');
+            } else {
+                bgMusic.pause();
+                musicIcon.innerText = "🔇";
+                musicToggle.classList.remove('music-playing');
+            }
+        }
+
+        function nextSlide(n) {
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+            document.getElementById(`slide${n}`).classList.add('active');
+            currentSlide = n;
+        }
+
+        function createConfettiPiece() {
+            const piece = document.createElement('div');
+            piece.className = 'confetti';
+            
+            const isEmoji = Math.random() > 0.8;
+            if (isEmoji) {
+                piece.innerHTML = emojisList[Math.floor(Math.random() * emojisList.length)];
+                piece.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            } else {
+                piece.style.width = (Math.random() * 8 + 5) + 'px';
+                piece.style.height = (Math.random() * 8 + 5) + 'px';
+                piece.style.backgroundColor = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+                piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+            }
+
+            piece.style.left = Math.random() * 100 + 'vw';
+            piece.style.setProperty('--drift', (Math.random() - 0.5) * 300 + 'px');
+            piece.style.setProperty('--rotation', (Math.random() * 1000) + 'deg');
+            
+            const duration = (Math.random() * 2 + 2) + 's';
+            piece.style.animationDuration = duration;
+
+            document.body.appendChild(piece);
+            setTimeout(() => piece.remove(), 4000);
+        }
+
+        // Fungsi perayaan hanya visual (confetti) tanpa suara
+        function celebrateFull() {
+            for (let i = 0; i < 150; i++) {
+                setTimeout(createConfettiPiece, i * 10);
+            }
+        }
+
+        function correctAnswer() {
+            document.getElementById('feedback').innerText = "ABSOLUTELY RIGHT! You are the champion! 👑";
+            document.getElementById('feedback').style.color = "#0369a1";
+            celebrateFull(); // Hanya visual
+            setTimeout(() => nextSlide(3), 2000);
+        }
+
+        function wrongAnswer(btn) {
+            document.getElementById('feedback').innerText = "Not quite, try again! ❌";
+            document.getElementById('feedback').style.color = "#ef4444";
+            btn.style.opacity = "0.5";
+            btn.disabled = true;
+        }
+
+        function resetGame() {
+            location.reload();
+        }
+
+        window.onload = () => {
+            for (let i = 0; i < 30; i++) setTimeout(createConfettiPiece, i * 100);
+        };
+    </script>
+</body>
+</html>
